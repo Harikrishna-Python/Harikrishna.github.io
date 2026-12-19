@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hari Krishna | AI & ML Portfolio</title>
+  <style>
+    :root {
+      --bg: #050a14;
+      --bg-card: rgba(13, 25, 48, 0.65);
+      --border: rgba(0, 240, 255, 0.22);
+      --cyan: #00f0ff;
+      --emerald: #00e676;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #0a1f3d, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 10, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--emerald);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      padding: 0.4rem 0.65rem;
+      border-radius: 6px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--emerald);
+      background: rgba(0, 230, 118, 0.12);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.15;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      color: #03101c;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+    }
+
+    .btn-outline:hover {
+      background: rgba(0, 240, 255, 0.1);
+    }
+
+    section {
+      margin-top: 3.5rem;
+    }
+
+    section h2 {
+      font-size: 1.65rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    section h2::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 24px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--cyan), var(--emerald));
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--cyan);
+    }
+
+    .card h3 {
+      color: var(--cyan);
+      margin-bottom: 0.5rem;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .tag {
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .timeline {
+      border-left: 2px solid var(--border);
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.6rem;
+      top: 0.35rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    .timeline-item .date {
+      font-size: 0.85rem;
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(5, 10, 20, 0.75);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--cyan);
+    }
+
+    .copy-msg {
+      color: var(--emerald);
+      font-size: 0.85rem;
+      margin-top: 0.4rem;
+      min-height: 1.2rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(5, 10, 20, 0.96);
+        flex-direction: column;
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#home" class="logo">Hari<span>.AI</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="home">
+    <div class="hero">
+      <span class="badge">Diploma in AI &amp; ML Student</span>
+      <h1>Hi, I'm <span>Hari Krishna</span></h1>
+      <p>
+        I'm a Diploma in Artificial Intelligence &amp; Machine Learning student at Government Polytechnic, Bethamcherla.
+        I enjoy building Python programs, exploring ethical hacking fundamentals, and creating browser-based web apps and mobile games.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="card">
+        <p>
+          I'm focused on strengthening my foundation in Python programming, SQL, and AI/ML concepts while building practical, lightweight projects that run directly in the browser or on Android. I like learning by doing—whether that means coding interactive games, customizing my portfolio, or exploring cybersecurity basics.
+        </p>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="card">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="date">Current</div>
+            <h3>Diploma in Artificial Intelligence &amp; Machine Learning (AIML)</h3>
+            <p>Government Polytechnic, Bethamcherla</p>
+          </div>
+          <div class="timeline-item">
+            <div class="date">Completed</div>
+            <h3>Secondary School Certificate (10th Class)</h3>
+            <p>Telangana State Syllabus</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills &amp; Interests</h2>
+      <div class="card">
+        <div class="tags">
+          <span class="tag">Python Programming</span>
+          <span class="tag">HTML5 &amp; CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">AI &amp; ML Fundamentals</span>
+          <span class="tag">Ethical Hacking Basics</span>
+          <span class="tag">Browser &amp; WebView Apps</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>3D Multiplayer Mobile Shooter</h3>
+          <p>A single-file HTML &amp; JavaScript 3D game designed to run in Chrome and package into an Android APK using a WebView converter.</p>
+        </div>
+        <div class="card">
+          <h3>Python Mini-Games</h3>
+          <p>Core Python logic projects including Tic-Tac-Toe and Rock-Paper-Scissors built to practice loops, conditionals, and data structures.</p>
+        </div>
+        <div class="card">
+          <h3>Personal AI &amp; ML Portfolio</h3>
+          <p>This dark-mode, cyber-inspired single-file responsive portfolio showcasing my academic journey and upcoming mini-projects.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-box">
+        <div class="card">
+          <h3>Get in Touch</h3>
+          <p>Feel free to reach out for collaborations, coding discussions, or project ideas.</p>
+          <p style="margin-top: 0.9rem; color: var(--text);"><strong>Email:</strong> harikrishna.aiml@example.com</p>
+          <button class="btn btn-outline" id="copyEmailBtn" style="margin-top: 0.85rem;">Copy Email</button>
+          <div class="copy-msg" id="copyMsg"></div>
+        </div>
+        <div class="card">
+          <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required />
+            <input type="email" id="email" placeholder="Your Email" required />
+            <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <div class="copy-msg" id="formMsg"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Hari Krishna &bull; Built with HTML, CSS &amp; JavaScript
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const copyMsg = document.getElementById('copyMsg');
+    copyBtn.addEventListener('click', () => {
+      const email = 'harikrishna.aiml@example.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => {
+          copyMsg.textContent = 'Email copied to clipboard!';
+          setTimeout(() => copyMsg.textContent = '', 2500);
+        });
+      } else {
+        copyMsg.textContent = email;
+      }
+    });
+
+    const form = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formMsg.textContent = 'Message prepared! (Connect a backend or Formspree to receive live emails.)';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
